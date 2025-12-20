@@ -48,6 +48,7 @@
 ![리팩토링 후 2](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/wiki/DDD/detail%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81%ED%9B%84%202.png?raw=true)
 
 <br>
+
 ---
 
-[DDD학습 자료](https://www.notion.so/DDD-2a9ea964fce780639b5ad8bc15b78631)
+- [DDD학습 자료](https://www.notion.so/DDD-2a9ea964fce780639b5ad8bc15b78631)
