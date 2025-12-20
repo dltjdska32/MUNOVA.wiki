@@ -51,4 +51,4 @@
 
 ---
 ##DDD 학습자료
-- (https://www.notion.so/DDD-2a9ea964fce780639b5ad8bc15b78631)
+- [학습자료](https://www.notion.so/DDD-2a9ea964fce780639b5ad8bc15b78631)
