@@ -15,7 +15,7 @@
 - 프로젝트의 구조를 잡아가기가 어려웠다
 
 **해결:**
-- AI, 멘토의 조언, 추가적인 스터디를 통해 프로젝트의 구조를 찾아갈 수 있었다
+- AI, 멘토의 조언, 추가적인 스터디 학습을 통해 프로젝트의 구조를 찾아갈 수 있었다
 
 ### 2. 비즈니스 로직의 잘못된 배치
 
@@ -33,15 +33,16 @@
 - Application layer (service)에는 각각의 Domain, DTO 등을 호출하여 비즈니스 로직을 처리
 - 유지보수가 쉽고 협업을 위한 보다 좋은 코드를 작성할 수 있었음
 
-
 ## 리팩토링 전, 후 코드 예시
- - ProductDetailService (전)
 
- - ProductDetailService (후)
+### ProductDetailService (전)
 
+![리팩토링 전 1](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/wiki/DDD/productDetails%20%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81%EC%A0%84%201.png?raw=true)
 
+![리팩토링 전 2](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/wiki/DDD/ProductDetails%20%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81%EC%A0%84%202.png?raw=true)
 
-  
+### ProductDetailService (후)
 
+![리팩토링 후 1](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/wiki/DDD/detailservice%20%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81%20%ED%9B%84.png?raw=true)
 
- 
+![리팩토링 후 2](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/wiki/DDD/detail%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81%ED%9B%84%202.png?raw=true)
