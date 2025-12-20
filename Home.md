@@ -7,6 +7,7 @@ README 파일에 담지 못한 프로젝트 설계 사고 과정, 개선과정 �
 <br>
 
 ## 🔥 프로젝트 설계 사고 과정
+- https://github.com/dltjdska32/MUNOVA/wiki/DDD-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%8F%84%EC%9E%85-%EB%B0%8F-OOP-%EC%A0%81%EC%9A%A9
 
 ---
 <br>
