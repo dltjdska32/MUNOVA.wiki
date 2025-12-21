@@ -6,3 +6,7 @@
 <br> 
 
 ![테스트 설정](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%ED%85%8C%EC%8A%A4%ED%8A%B8%20%ED%99%98%EA%B2%BD.png)
+
+
+### 발생 문제 
+- 
