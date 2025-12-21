@@ -210,3 +210,57 @@ sudo sysctl -w kern.ipc.somaxconn=9000
 - **커넥션 유실률**: 57.3% → 0%
 - **안정성**: 대량의 동시 커넥션 요청을 안정적으로 처리 가능
 - **병목 해소**: TCP 커넥션 수립 단계의 병목 완전 해소
+
+
+
+---
+<br>
+
+## 추가
+
+### SYN Queue 설정을 하지 않은 이유
+
+#### 판단 근거
+
+1. **응답 시간 분석**
+   - 해당 상황에서 응답 시간이 상당히 늦어 SYN Queue 문제는 아닐 것으로 판단했습니다.
+
+
+2. **보안 고려사항**
+   - SYN Queue를 무리하게 늘릴 경우 SYN Flooding 공격에 약점이 될 수 있습니다.
+   - `tcp_syncookies`를 활성화하여 SYN Queue 포화 시에도 안정적으로 처리할 수 있도록 했습니다.
+
+#### 결론
+
+- Accept Queue 포화가 주요 원인이었으므로 `somaxconn`과 `acceptCount` 튜닝에 집중했습니다.
+- SYN Queue는 기본값을 유지하고 `tcp_syncookies`를 활성화하여 보안과 성능의 균형을 맞췄습니다.
+
+---
+
+### SYN Queue 설정 방법 (참고)
+
+만약 SYN Queue 튜닝이 필요한 경우 다음과 같이 설정
+
+#### tcp_max_syn_backlog 값 증가
+
+**설정 변경**
+
+- **기본값**: 512
+- **권장값**: 2,048 ~ 4,096 
+
+**효과**
+
+- SYN Queue의 최대 크기를 결정하는 커널 파라미터
+- SYN 패킷 대기 큐 크기 증가
+
+**주의사항**
+
+⚠️ **SYN Queue를 무리하게 늘릴 경우 SYN Flooding 공격에 취약해질 수 있습니다.**
+
+- `tcp_syncookies`를 함께 활성화하여 보안을 강화하는 것을 권장합니다.
+- 실제 SYN Queue 포화 문제가 발생하는 경우에만 튜닝하는 것을 권장합니다.
+
+**설정 방법**
+```
+sudo sysctl -w net.ipv4.tcp_max_syn_backlog=2048
+```
