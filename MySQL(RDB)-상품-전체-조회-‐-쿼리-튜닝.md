@@ -46,8 +46,6 @@
 -  P6Spy 기준, 상품 전체 조회 1회 요청 (쿼리 실행 + 네트워크 왕복 시간 포함) -> 약 106초
 
 
-### 쿼리 성능 분석
-
 ### 실행 계획 확인
 
 ![실행계획](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%BF%BC%EB%A6%AC%20%EC%8B%A4%ED%96%89%20%EA%B3%84%ED%9A%8D%20distinct%20%EC%A0%9C%EC%99%B8%20x%20.png?raw=true)
