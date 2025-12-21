@@ -15,4 +15,8 @@ README 파일에 담지 못한 프로젝트 설계 사고 과정, 개선과정 �
 
 ## 🌱 개선과정 및 트러블 슈팅 과정
 - [MySQL 쿼리 튜닝 (상품 전체 조회 1차 성능 테스트)](https://github.com/dltjdska32/MUNOVA/wiki/MySQL(RDB)-%EC%83%81%ED%92%88-%EC%A0%84%EC%B2%B4-%EC%A1%B0%ED%9A%8C-%E2%80%90-%EC%BF%BC%EB%A6%AC-%ED%8A%9C%EB%8B%9D)
+
+- [TCP 커넥션 유실 발생 (상품 전체 조회 1차 성능 테스트)](https://github.com/dltjdska32/MUNOVA/wiki/TCP-%EC%BB%A4%EB%84%A5%EC%85%98-%EC%9C%A0%EC%8B%A4-%EB%B0%9C%EC%83%9D)
+
+
 ---
