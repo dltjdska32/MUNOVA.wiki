@@ -43,10 +43,10 @@
 
 ### 원인 파악 
 ![문제 원인](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%ED%8E%98%EC%9D%B4%EC%A7%95,%20%EC%A1%B0%ED%9A%8C%20%EC%BF%BC%EB%A6%AC%20%EC%8B%9C%EA%B0%84.png?raw=true)
+-  P6Spy 기준, 상품 전체 조회 1회 요청 (쿼리 실행 + 네트워크 왕복 시간 포함) -> 약 106초
+
 
 ### 쿼리 성능 분석
-
-
 
 ### 실행 계획 확인
 
