@@ -34,12 +34,13 @@
 - 아마도 서버와 클라이언트 사이에 TCP 연결이 끊겨서 요청을 수용하지 못할 것으로 예상
 
 ---
+<br>
 
 ## 원인 분석
 
 ### 추정 원인
 
-TCP 커넥션 수립 과정에서 큐 포화로 인한 커넥션 유실이 발생한 것으로 추정됩니다.
+TCP 커넥션 수립 과정에서 큐 포화로 인한 커넥션 유실이 발생한 것으로 추정됩니다. <br>
 -> 응답 시간을 봤을 때 아마도 accept큐가 포화 상태여서 커넥션이 유실된것으로 추정.
 
 ### 커널 영역의 큐 구조
@@ -73,6 +74,8 @@ TCP 커넥션 수립 과정은 다음과 같은 두 단계로 이루어집니다
 - 새로운 커넥션 수립 실패
 
 ---
+<br>
+
 
 #### 2. SYN Queue 포화
 
@@ -119,11 +122,22 @@ TCP 커넥션 수립 과정은 다음과 같은 두 단계로 이루어집니다
 - Accept Queue 크기 증가
 
 **설정 방법**
-operties
-# application.properties 또는 server.xml
-server.tomcat.accept-count=1000
+
+# application.properties 
+```
+server.tomcat.accept-count=9000
+```
+
+# appication.yml
+```
+server
+ tomcat
+  accept-count: 9000
+
+```
 
 ---
+<br>
 
 ### 2. 커널 레벨 튜닝
 #### somaxconn 값 증가
@@ -132,6 +146,8 @@ server.tomcat.accept-count=1000
 **설정 변경**
 - **기본값**: 100
 - **변경값**: 9,000
+
+
 
 - somaxconn 확인
 ```
@@ -142,11 +158,18 @@ sysctl kern.ipc.somaxconn
 
 ```
 
+
+
 - somaxconn 변경
 ```
 // 터미널
 sudo sysctl -w kern.ipc.somaxconn=9000
 ```
+
+##중요 사항
+⚠️ Accept Queue 크기는 min(somaxconn, acceptCount)로 결정됩니다.
+커널 영역의 백로그는 somaxconn의 크기와 WAS 설정 acceptCount의 크기 중 작은 값으로 결정됩니다.
+따라서 somaxconn이 128이고 acceptCount가 9,000이면, 실제 Accept Queue 크기는 128이 됩니다.
 
 
 ### 개선 효과
