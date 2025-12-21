@@ -332,5 +332,7 @@
 
 
 --- 
-### 추가 문제상황 발생
+<br>
+
+### 이후 연결 내용
  - [TCP커넥션 유실](https://github.com/dltjdska32/MUNOVA/wiki/TCP-%EC%BB%A4%EB%84%A5%EC%85%98-%EC%9C%A0%EC%8B%A4-%EB%B0%9C%EC%83%9D)
