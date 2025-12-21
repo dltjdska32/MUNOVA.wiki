@@ -169,8 +169,8 @@ sudo sysctl -w kern.ipc.somaxconn=9000
 ```
 
 ## ⚠️중요 사항
- -  Accept Queue 크기는 min(somaxconn, acceptCount)로 결정됩니다.
-커널 영역의 백로그는 somaxconn의 크기와 WAS 설정 acceptCount의 크기 중 작은 값으로 결정됩니다.
+ -  Accept Queue 크기는 min(somaxconn, acceptCount)로 결정됩니다. <br>
+커널 영역의 백로그는 somaxconn의 크기와 WAS 설정 acceptCount의 크기 중 작은 값으로 결정됩니다. <br>
 따라서 somaxconn이 128이고 acceptCount가 9,000이면, 실제 Accept Queue 크기는 128이 됩니다.
 
 
