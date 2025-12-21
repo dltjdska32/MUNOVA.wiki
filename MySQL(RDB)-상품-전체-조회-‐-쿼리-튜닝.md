@@ -40,9 +40,13 @@
 2. **데드락**
 3. **느린 쿼리** ⚠️ (가장 높은 문제 원인으로 추정)
 
+
+### 원인 파악 
+![문제 원인](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%ED%8E%98%EC%9D%B4%EC%A7%95,%20%EC%A1%B0%ED%9A%8C%20%EC%BF%BC%EB%A6%AC%20%EC%8B%9C%EA%B0%84.png?raw=true)
+
 ### 쿼리 성능 분석
 
-![문제 원인](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%ED%8E%98%EC%9D%B4%EC%A7%95,%20%EC%A1%B0%ED%9A%8C%20%EC%BF%BC%EB%A6%AC%20%EC%8B%9C%EA%B0%84.png?raw=true)
+
 
 ### 실행 계획 확인
 
