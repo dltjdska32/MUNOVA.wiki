@@ -3,6 +3,7 @@
 MongoDB 도입 과정에서 **상품 전체 조회 성능이 RDB보다 느린 문제**가 발생했고, 이를 해결한 과정을 정리합니다.
 
 ---
+<br>
 
 ## ⚠️ 문제 상황
 
@@ -40,7 +41,10 @@ MongoDB 도입 과정에서 **상품 전체 조회 성능이 RDB보다 느린 �
 
 ### 2️⃣ 인덱스 미적용 원인 확인
 
-![상품 인덱스 미적용 확인](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%EB%94%94%EB%B9%84%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20x%20.png?raw=true)
+<div align="center">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%EB%94%94%EB%B9%84%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20x%20.png?raw=true" alt="상품 인덱스 미적용 확인" width="800" >
+</div>
+
 
 - **상품 컬렉션에 인덱스가 적용되지 않음**을 확인
 - **원인:**
