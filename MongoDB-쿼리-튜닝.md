@@ -31,7 +31,9 @@ MongoDB 도입 과정에서 **상품 전체 조회 성능이 RDB보다 느린 �
 
 ### 1️⃣ CPU 사용량 확인
 
-![인덱스 미적용 CPU 사용량](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EB%AF%B8%EC%A0%81%EC%9A%A9%20Cpu%20%EC%82%AC%EC%9A%A9%EB%9F%89%20%EB%AA%BD%EA%B3%A0.png?raw=true)
+<div align="center">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EB%AF%B8%EC%A0%81%EC%9A%A9%20Cpu%20%EC%82%AC%EC%9A%A9%EB%9F%89%20%EB%AA%BD%EA%B3%A0.png?raw=true" alt="인덱스 미적용 CPU 사용량" width="800" height="400">
+</div>
 
 - **CPU 사용량이 비정상적으로 높음** (거의 100% 수준)
 - 인덱스 미적용으로 인한 **풀 스캔 발생** 추정
