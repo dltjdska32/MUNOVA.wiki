@@ -60,7 +60,7 @@ MongoDB 도입 과정에서 **상품 전체 조회 성능이 RDB보다 느린 �
 ### 3️⃣ 인덱스 적용
 
 <div align="center">
-  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%201..png?raw=true" alt="인덱스 적용 1" width="800" height="250">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%201..png?raw=true" alt="인덱스 적용 1" width="800" height="300">
 </div>
 
 <div align="center">
@@ -201,31 +201,19 @@ db.product.find({
 
 ## ✅ 결과
 
-![인덱스 적용 후 결과](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%ED%9B%84%20%EA%B2%B0%EA%B3%BC%20%EB%AA%BD%EA%B3%A0.png?raw=true)
+<div align="center">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20%ED%9B%84%20%EA%B2%B0%EA%B3%BC.png?raw=true" alt="인덱스 적용 후 결과" width="800">
+</div>
 
 - **p(95)**: `30초대` → **`2.8초`** (약 **90% 이상 개선**)
 - **실패율**: `81%` → **`0%`** (완전 해결)
 
-![인덱스 적용 후 CPU 사용량](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%ED%9B%84%20%EB%AA%BD%EA%B3%A0%20Cpu%20%EC%82%AC%EC%9A%A9%EB%9F%89.png?raw=true)
+<br>
 
+<div align="center">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20%ED%9B%84%20Cpu%20%EC%82%AC%EC%9A%A9%EB%9F%89%20%EB%AA%BD%EA%B3%A0.png?raw=true" alt="인덱스 적용 후 CPU 사용량" width="800" height="400">
+</div>
 - **CPU 사용량**: 거의 `100%` → 약 **`6%`** (약 **94% 감소**)
 
----
-
-## 📝 핵심 교훈
-
-1. **인덱스 자동 생성 설정 확인**: 
-   - Spring Data MongoDB의 `@Indexed`만으로는 부족하며, `application.yml` 설정도 확인 필요
-
-2. **MongoDB의 `$or` 처리 방식 이해**: 
-   - RDB와 달리 `$or` 조건에서 인덱스 적용이 제한적일 수 있음
-
-3. **쿼리 구조 최적화**: 
-   - 인덱스 적용을 강제하기 위해 쿼리 구조 자체를 변경하는 것이 효과적
-
-4. **실행 계획 분석**: 
-   - MongoDB의 실행 계획을 분석하여 인덱스 범위를 확인하고 최적화 방향 결정
-
----
 
 
