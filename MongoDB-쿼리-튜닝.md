@@ -173,6 +173,8 @@ db.product.find({
     { createdAt: ISODate("2025-11-25T00:00:00Z"), _id: { $lt: 100 } }
   ]
 })
+.sort({ createdAt: -1, _id: -1 })
+.limit(21)
 ```
 
 **변경 후 (인덱스 전체 적용)**
