@@ -12,7 +12,7 @@ README 파일에 담지 못한 프로젝트 설계 사고 과정, 개선과정 �
 - [ES 도입](
 https://github.com/dltjdska32/MUNOVA/wiki/ES-%EB%8F%84%EC%9E%85)
 - [MongoDB 도입](
-https://github.com/dltjdska32/MUNOVA/wiki/MongoDB%EB%8F%84%EC%9E%85)
+https://github.com/dltjdska32/MUNOVA/wiki/MongoDB-%EB%8F%84%EC%9E%85)
 
 
 ---
