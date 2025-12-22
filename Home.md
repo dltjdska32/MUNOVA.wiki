@@ -27,7 +27,7 @@ https://github.com/dltjdska32/MUNOVA/wiki/Redis-%EB%8F%84%EC%9E%85)
 - [MongoDB 쿼리 튜닝](https://github.com/dltjdska32/MUNOVA/wiki/MongoDB-%EC%BF%BC%EB%A6%AC-%ED%8A%9C%EB%8B%9D)
 
 
-- [최종 테스트 (상품 전체, 상세 조회)](https://github.com/dltjdska32/MUNOVA/wiki/MongoDB-%EC%BF%BC%EB%A6%AC-%ED%8A%9C%EB%8B%9D)
+- [최종 테스트 (상품 전체, 상세 조회) - 스레드 튜닝 ](https://github.com/dltjdska32/MUNOVA/wiki/MongoDB-%EC%BF%BC%EB%A6%AC-%ED%8A%9C%EB%8B%9D)
 
 
 
