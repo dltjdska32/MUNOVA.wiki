@@ -167,18 +167,7 @@ db.product.find({
 })
 .sort({ createdAt: -1, _id: -1 })
 .limit(21)
-.projection({
-  productId: 1,
-  name: 1,
-  brandName: 1,
-  price: 1,
-  likeCount: 1,
-  salesCount: 1,
-  viewCount: 1,
-  createdAt: 1,
-  mainImage: 1,
-  _id: 0
-})
+
 ```
 
 ### 핵심 변경 사항
@@ -191,12 +180,12 @@ db.product.find({
 
 ## ✅ 결과
 
-![인덱스 적용 후 결과](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20%ED%9B%84%20%EA%B2%B0%EA%B3%BC.png?raw=true)
+![인덱스 적용 후 결과](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%ED%9B%84%20%EA%B2%B0%EA%B3%BC%20%EB%AA%BD%EA%B3%A0.png?raw=true)
 
 - **p(95)**: `30초대` → **`2.8초`** (약 **90% 이상 개선**)
 - **실패율**: `81%` → **`0%`** (완전 해결)
 
-![인덱스 적용 후 CPU 사용량](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20%ED%9B%84%20Cpu%20%EC%82%AC%EC%9A%A9%EB%9F%89%20%EB%AA%BD%EA%B3%A0.png?raw=true)
+![인덱스 적용 후 CPU 사용량](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%ED%9B%84%20%EB%AA%BD%EA%B3%A0%20Cpu%20%EC%82%AC%EC%9A%A9%EB%9F%89.png?raw=true)
 
 - **CPU 사용량**: 거의 `100%` → 약 **`6%`** (약 **94% 감소**)
 
@@ -218,71 +207,4 @@ db.product.find({
 
 ---
 
-## 📌 참고 코드
 
-### ProductMongoDocument.java
-
-```java
-@Document(collection = "product")
-@CompoundIndex(name = "idx_category_created_desc_id_desc"
-        , def = "{'categoryId': 1, 'createdAt': -1, '_id': -1}")
-@CompoundIndex(name = "idx_category_likeCount_desc_id_desc"
-        , def = "{'categoryId': 1, 'likeCount': -1, '_id': -1}")
-@CompoundIndex(name = "idx_category_viewCount_desc_id_desc"
-        , def = "{'categoryId': 1, 'viewCount': -1, '_id': -1}")
-@CompoundIndex(name = "idx_category_salesCount_desc_id_desc"
-        , def = "{'categoryId': 1, 'salesCount': -1, '_id': -1}")
-public class ProductMongoDocument {
-    // ...
-}
-```
-
-### ProductMongoQueryRepoCustomImpl.java
-
-```java
-private Criteria getResultCriteria(SortFlag sortFlag, ProductCursorDto cursor, 
-                                    List<Criteria> ands, String sortFlagName) {
-    Criteria resultCriteria;
-    
-    if (cursor != null) {
-        List<Criteria> conditionOne = new ArrayList<>();
-        List<Criteria> conditionTwo = new ArrayList<>();
-        
-        Comparable<?> sortValue = cursor.getSortValue(sortFlag);
-        
-        // 첫 번째 조건: 정렬 필드 < cursor 값
-        conditionOne.addAll(ands);
-        conditionOne.add(Criteria.where(sortFlagName).lt(sortValue));
-        
-        // 두 번째 조건: 정렬 필드 = cursor 값 AND _id < cursor ID
-        conditionTwo.addAll(ands);
-        conditionTwo.add(Criteria.where(sortFlagName).is(sortValue));
-        conditionTwo.add(Criteria.where("_id").lt(cursor.getProductId()));
-        
-        Criteria criteriaOne = new Criteria()
-                .andOperator(conditionOne.toArray(new Criteria[conditionOne.size()]));
-        Criteria criteriaTwo = new Criteria()
-                .andOperator(conditionTwo.toArray(new Criteria[conditionTwo.size()]));
-        
-        // $or를 최상위에 배치하여 각 브랜치가 독립적으로 인덱스 사용
-        resultCriteria = new Criteria().orOperator(criteriaOne, criteriaTwo);
-    } else {
-        // 첫 페이지인 경우
-        List<Criteria> defaultCondition = new ArrayList<>();
-        defaultCondition.addAll(ands);
-        
-        resultCriteria = ands.isEmpty() 
-            ? new Criteria()
-            : new Criteria().andOperator(defaultCondition.toArray(new Criteria[defaultCondition.size()]));
-    }
-    
-    return resultCriteria;
-}
-```
-
----
-
-## 🔗 관련 문서
-
-- [Spring Data MongoDB 인덱스 자동 생성 설정](https://docs.spring.io/spring-data/mongodb/docs/current/reference/html/#mongo-template.index-ops)
-- [MongoDB 쿼리 최적화 가이드](https://www.mongodb.com/docs/manual/core/query-optimization/)
