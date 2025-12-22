@@ -47,10 +47,7 @@ MongoDB 도입 과정에서 **상품 전체 조회 성능이 RDB보다 느린 �
 ![인덱스 적용 2](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%202.png?raw=true)
 
 - 상품 컬렉션에 **각 정렬 조건별 복합 인덱스** 적용
-  - `categoryId + createdAt + _id` (내림차순)
-  - `categoryId + likeCount + _id` (내림차순)
-  - `categoryId + viewCount + _id` (내림차순)
-  - `categoryId + salesCount + _id` (내림차순)
+
 
 ### 4️⃣ `$or` 조건에서의 인덱스 적용 문제 발견
 
