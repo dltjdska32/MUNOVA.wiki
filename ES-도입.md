@@ -104,3 +104,9 @@
 - ✅ ES, MongoDB로 상품 전체 조회 분리
 - ✅ 검색어 유무 라우팅: `keyword` 있으면 ES, 없으면 MongoDB
 - ✅ 상품 쓰기작업(C,U,D) 구조: RDB → (Outbox) → ES(검색) + MongoDB(조회)
+
+
+--- 
+<br>
+
+### 이후 연결 내용
