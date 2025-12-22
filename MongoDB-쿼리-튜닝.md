@@ -9,14 +9,14 @@ MongoDB 도입 과정에서 **상품 전체 조회 성능이 RDB보다 느린 �
 <div align="center">
   <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20%EC%A0%84%20%EA%B2%B0%EA%B3%BC.png?raw=true" alt="인덱스 미적용 전 결과"  width="600"  height="200">
 </div>
-
-![인덱스 미적용 전 결과](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20%EC%A0%84%20%EA%B2%B0%EA%B3%BC.png?raw=true)
-
 - **p(95)**: `30초대`
 - **실패율**: `81%`
 - RDB 쿼리 튜닝 후 동일 조건으로 테스트했을 때, **MongoDB가 RDB보다 조회 성능이 떨어지는 상황 발생**
 
-![문제 쿼리 실행 계획](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EB%AC%B8%EC%A0%9C%EC%BF%BC%EB%A6%AC%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EB%AF%B8%EC%A0%81%EC%9A%A9%EB%90%A8..png?raw=true)
+
+<div align="center">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EB%AC%B8%EC%A0%9C%EC%BF%BC%EB%A6%AC%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EB%AF%B8%EC%A0%81%EC%9A%A9%EB%90%A8..png?raw=true" alt="문제 쿼리 실행 계획" width="600" height="200">
+</div>
 
 - **실행 계획 확인 결과**:
   - 커서 기반 페이징을 위한 `$or` 절 작성 시
