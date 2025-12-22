@@ -88,6 +88,7 @@ MongoDB 도입 과정에서 **상품 전체 조회 성능이 RDB보다 느린 �
 ```
 
 ---
+<br>
 
 ## 🔍 문제 원인
 
@@ -105,6 +106,8 @@ WHERE categoryId = 11
   - `id = [Y, -inf]`
   - → **좁은 범위로 스캔 가능**
 
+<br>
+
 ### MongoDB의 경우
 
 ```javascript
@@ -121,11 +124,15 @@ WHERE categoryId = 11
 - `(createdAt < "날짜")` 부분에 걸린 인덱스가 `(createdAt = "날짜" AND product_id < cursorProductId)` 부분에는 적용되지 않음
 - → **두 번째 조건에서 전체 스캔 발생하여 성능 저하**
 
+<br>
+
 ### MongoDB의 `$or` 처리 방식
 
 - MongoDB는 `$or`의 각 브랜치에 대해 여러 인덱스를 독립적으로 평가
 - 쿼리 플래너가 많은 후보를 검토하지만 **최적이 아닌 인덱스를 선택할 수 있음**
 - 실행 계획이 복잡해짐
+
+<br>
 
 ### RDB와 MongoDB의 차이점
 
@@ -142,6 +149,9 @@ WHERE categoryId = 11
    - MongoDB는 `$or`를 독립 평가
 
 ---
+
+<br>
+
 
 ## 🔧 쿼리 구조 변경
 
@@ -192,6 +202,8 @@ db.product.find({
 
 ```
 
+<br>
+
 ### 핵심 변경 사항
 
 - `$or` 연산을 최상위에 배치
@@ -200,10 +212,12 @@ db.product.find({
 
 ---
 
+<br>
+
 ## ✅ 결과
 
 <div align="center">
-  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20%ED%9B%84%20%EA%B2%B0%EA%B3%BC.png?raw=true" alt="인덱스 적용 후 결과" width="800">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%ED%9B%84%20%EA%B2%B0%EA%B3%BC%20%EB%AA%BD%EA%B3%A0.png?raw=true" alt="인덱스 적용 후 결과" width="800">
 </div>
 
 - **p(95)**: `30초대` → **`2.8초`** (약 **90% 이상 개선**)
@@ -212,7 +226,7 @@ db.product.find({
 <br>
 
 <div align="center">
-  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20%ED%9B%84%20Cpu%20%EC%82%AC%EC%9A%A9%EB%9F%89%20%EB%AA%BD%EA%B3%A0.png?raw=true" alt="인덱스 적용 후 CPU 사용량" width="800" height="400">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%ED%9B%84%20%EB%AA%BD%EA%B3%A0%20Cpu%20%EC%82%AC%EC%9A%A9%EB%9F%89.png?raw=true" alt="인덱스 적용 후 CPU 사용량" width="800" height="400">
 </div>
 - **CPU 사용량**: 거의 `100%` → 약 **`6%`** (약 **94% 감소**)
 
