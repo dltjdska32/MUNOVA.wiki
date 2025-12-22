@@ -24,5 +24,9 @@ https://github.com/dltjdska32/MUNOVA/wiki/Redis-%EB%8F%84%EC%9E%85)
 
 - [TCP 커넥션 유실 발생 (상품 전체 조회 1차 성능 테스트)](https://github.com/dltjdska32/MUNOVA/wiki/TCP-%EC%BB%A4%EB%84%A5%EC%85%98-%EC%9C%A0%EC%8B%A4-%EB%B0%9C%EC%83%9D)
 
+- [MongoDB 쿼리 튜닝]()
+
+
+
 
 ---
