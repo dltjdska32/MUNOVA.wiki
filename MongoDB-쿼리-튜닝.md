@@ -230,6 +230,7 @@ db.product.find({
 <div align="center">
   <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%ED%9B%84%20%EB%AA%BD%EA%B3%A0%20Cpu%20%EC%82%AC%EC%9A%A9%EB%9F%89.png?raw=true" alt="인덱스 적용 후 CPU 사용량" width="800" height="400">
 </div>
+
 - **CPU 사용량**: 거의 `100%` → 약 **`6%`** (약 **94% 감소**)
 
 
