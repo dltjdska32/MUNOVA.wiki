@@ -39,6 +39,8 @@ MongoDB 도입 과정에서 **상품 전체 조회 성능이 RDB보다 느린 �
 - **CPU 사용량이 비정상적으로 높음** (거의 100% 수준)
 - 인덱스 미적용으로 인한 **풀 스캔 발생** 추정
 
+<br>
+
 ### 2️⃣ 인덱스 미적용 원인 확인
 
 <div align="center">
@@ -50,13 +52,20 @@ MongoDB 도입 과정에서 **상품 전체 조회 성능이 RDB보다 느린 �
 - **원인:**
   - Spring Data MongoDB의 `@Indexed` 어노테이션을 Entity에 적용했지만
   - **`application.yml`에서 인덱스 자동 생성 옵션이 비활성화**되어 있었음
-  - → 실제 컬렉션에 인덱스가 생성되지 않았던 상황
+     
+     → 실제 컬렉션에 인덱스가 생성되지 않았던 상황
+
+<br>
 
 ### 3️⃣ 인덱스 적용
 
-![인덱스 적용 1](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%201..png?raw=true)
+<div align="center">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%201..png?raw=true" alt="인덱스 적용 1" width="800" height="400">
+</div>
 
-![인덱스 적용 2](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%202.png?raw=true)
+<div align="center">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%202.png?raw=true" alt="인덱스 적용 2" width="800" height="400">
+</div>
 
 - 상품 컬렉션에 **각 정렬 조건별 복합 인덱스** 적용
 
