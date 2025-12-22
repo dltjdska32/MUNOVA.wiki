@@ -60,11 +60,11 @@ MongoDB 도입 과정에서 **상품 전체 조회 성능이 RDB보다 느린 �
 ### 3️⃣ 인덱스 적용
 
 <div align="center">
-  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%201..png?raw=true" alt="인덱스 적용 1" width="800" height="400">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%201..png?raw=true" alt="인덱스 적용 1" width="800" height="250">
 </div>
 
 <div align="center">
-  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%202.png?raw=true" alt="인덱스 적용 2" width="800" height="400">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%202.png?raw=true" alt="인덱스 적용 2" width="800" height="600">
 </div>
 
 - 상품 컬렉션에 **각 정렬 조건별 복합 인덱스** 적용
