@@ -7,7 +7,7 @@ MongoDB 도입 과정에서 **상품 전체 조회 성능이 RDB보다 느린 �
 ## ⚠️ 문제 상황
 
 <div align="center">
-  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20%EC%A0%84%20%EA%B2%B0%EA%B3%BC.png?raw=true" alt="인덱스 미적용 전 결과"  width="500"  height="300">
+  <img src="https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20%EC%A0%84%20%EA%B2%B0%EA%B3%BC.png?raw=true" alt="인덱스 미적용 전 결과"  width="600"  height="300">
 </div>
 
 ![인덱스 미적용 전 결과](https://github.com/dltjdska32/my-resume-img/blob/main/munova_imgs/test_img/%EB%AA%BD%EA%B3%A0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%A0%81%EC%9A%A9%20%EC%A0%84%20%EA%B2%B0%EA%B3%BC.png?raw=true)
