@@ -151,4 +151,4 @@
 
 ### 이후 연결 내용
 - [MongoDB 쿼리 튜닝]()
-- [Redis 도입]()
+- [Redis 도입](https://github.com/dltjdska32/MUNOVA/wiki/Redis-%EB%8F%84%EC%9E%85)
