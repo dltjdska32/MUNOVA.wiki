@@ -36,5 +36,5 @@ https://github.com/dltjdska32/MUNOVA/wiki/Redis-%EB%8F%84%EC%9E%85)
 <br>
 
 ## 🏃 번외
-- [더미 데이터 생성]()
+- [더미 데이터 생성](https://github.com/dltjdska32/MUNOVA/wiki/%EB%8D%94%EB%AF%B8-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%83%9D%EC%84%B1#%EF%B8%8F-%EC%9A%94%EC%95%BD)
 
