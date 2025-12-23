@@ -78,6 +78,8 @@ db.product.find(
 ### 테스트 시나리오 (Stress Test)
 
 ```text
+조회 상품 아이디 : 1
+
 { duration: '30s', target:   100 }
 { duration: '30s', target:  1000 }
 { duration: '1m',  target:  5000 }
