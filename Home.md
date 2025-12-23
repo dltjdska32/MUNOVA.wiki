@@ -29,6 +29,7 @@ https://github.com/dltjdska32/MUNOVA/wiki/Redis-%EB%8F%84%EC%9E%85)
 
 - [최종 테스트 (상품 전체 조회) - 스레드 튜닝 ](https://github.com/dltjdska32/MUNOVA/wiki/%EC%B5%9C%EC%A2%85-%ED%85%8C%EC%8A%A4%ED%8A%B8-(%EC%83%81%ED%92%88-%EC%A0%84%EC%B2%B4-%EC%A1%B0%ED%9A%8C)-%E2%80%90-%EC%8A%A4%EB%A0%88%EB%93%9C-%ED%8A%9C%EB%8B%9D)
 
+- [최종 테스트 (상품 상세 조회) - CQRS 적용]()
 
 
 ---
