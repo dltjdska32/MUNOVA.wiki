@@ -142,7 +142,7 @@ server
 <br>
 
 ### 2. 커널 레벨 튜닝
-#### somaxconn 값 증가
+#### somaxconn(backlog) 값 증가
 
 
 **설정 변경**
@@ -166,6 +166,44 @@ sysctl kern.ipc.somaxconn
 ```
 // 터미널
 sudo sysctl -w kern.ipc.somaxconn=9000
+```
+
+---
+<br>
+
+### 3. 커널 레벨 튜닝
+#### FD(file descriptor) 값 증가
+
+
+**설정 변경**
+- **기본값**: 약 256 ~ 1,024
+- **변경값**: 15,000
+
+
+
+- FD 제한 확인
+```
+// 전체 시스템 최대 FD 확인
+sysctl kern.maxfiles
+
+// 프로세스당 최대 FD 확인
+sysctl kern.maxfilesperproc
+
+// 현재 쉘의 FD 리밋 확인
+ulimit -n
+
+```
+
+
+
+- FD 제한 변경
+```
+// 시스템 전체 및 프로세스당 리밋 변경 (9,000 수용을 위해 넉넉히 설정)
+sudo sysctl -w kern.maxfiles=30000
+sudo sysctl -w kern.maxfilesperproc=15000
+
+// 현재 세션의 리밋 변경
+ulimit -n 15000
 ```
 
 ## ⚠️중요 사항
